@@ -1,0 +1,266 @@
+.screen {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow: hidden;
+  padding:
+    max(var(--space-2), env(safe-area-inset-top))
+    max(var(--space-2), env(safe-area-inset-right))
+    max(var(--space-3), env(safe-area-inset-bottom))
+    max(var(--space-2), env(safe-area-inset-left));
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--radius);
+  font-size: 1.5rem;
+}
+
+.back:active {
+  background: var(--surface-raised);
+}
+
+.title,
+.question {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1.125rem;
+}
+
+.count,
+.time,
+.empty {
+  color: var(--text-muted);
+}
+
+.question {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.confirm {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.action,
+.undo {
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.primary {
+  background: var(--primary);
+}
+
+.action:active,
+.undo:active:not(:disabled) {
+  background: var(--primary-pressed);
+  transform: scale(0.96);
+}
+
+.error {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+}
+
+.log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.latestRow {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.latest,
+.empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.latest {
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: 2px solid var(--accent);
+}
+
+.latestGrade {
+  color: var(--accent);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fresh {
+  animation: highlight 600ms ease-out;
+}
+
+@keyframes highlight {
+  from {
+    background: var(--primary-pressed);
+    transform: scale(1.04);
+  }
+}
+
+.undo:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.item {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.item:last-child {
+  border-top: none;
+}
+
+.itemGrade {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  flex: none;
+  margin-top: var(--space-2);
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  grid-template-rows: 56px 72px 56px;
+  gap: var(--space-2);
+}
+
+.grade {
+  grid-column: 2;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+/* DOM order is easier arrow, three grades, harder arrow. */
+.grade:nth-of-type(2) {
+  grid-row: 1;
+}
+
+.grade:nth-of-type(3) {
+  grid-row: 2;
+  border: 2px solid var(--accent);
+  font-size: 2rem;
+}
+
+.grade:nth-of-type(4) {
+  grid-row: 3;
+}
+
+.grade:active {
+  background: var(--primary-pressed);
+  border-color: var(--accent);
+  transform: scale(0.93);
+}
+
+.shift {
+  grid-row: 2;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  user-select: none;
+}
+
+.shiftEasier {
+  grid-column: 1;
+}
+
+.shiftHarder {
+  grid-column: 3;
+}
+
+.shift:active:not(:disabled) {
+  background: var(--primary-pressed);
+  transform: scale(0.96);
+}
+
+.shift:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh {
+    animation: none;
+  }
+
+  .action:active,
+  .undo:active:not(:disabled),
+  .shift:active:not(:disabled),
+  .grade:active {
+    transform: none;
+  }
+}
