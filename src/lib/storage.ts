@@ -1,5 +1,4 @@
 import type { Climb, Grade, Session } from './types'
-import { MAX_GRADE, MIN_GRADE } from './types'
 
 const ACTIVE_KEY = 'climbing-sess:v1:active'
 const HISTORY_KEY = 'climbing-sess:v1:history'
@@ -11,9 +10,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
 function isValidGrade(value: unknown): value is Grade {
   return (
     typeof value === 'number' &&
-    Number.isInteger(value) &&
-    value >= MIN_GRADE &&
-    value <= MAX_GRADE
+    Number.isInteger(value) 
   )
 }
 
