@@ -123,8 +123,21 @@ function ActiveSession({ preset }: { preset: Preset }) {
         </p>
       )}
 
-      <section className={styles.log} aria-label="Logged climbs">
-        <ol ref={listRef} className={styles.list} aria-label="Earlier climbs">
+      <section className={styles.log}>
+        <ol ref={listRef} className={styles.list} aria-label="Logged climbs">
+          {latest && (
+            <li key={latest.id} className={`${styles.latest} ${latest.id === freshId ? styles.fresh : ''}`}>
+              <div className={styles.latestInfo}>
+                <span className={styles.latestGrade}>{formatGrade(latest.grade)}</span>
+                <time className={styles.time}>{formatTime(latest.loggedAt)}</time>
+              </div>
+              <button type="button" className={styles.undo} onClick={removeLast} aria-label="Remove last climb" title="Remove last climb">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </li>
+          )}
           {earlier.map((climb) => (
             <li key={climb.id} className={styles.item}>
               <span className={styles.itemGrade}>{formatGrade(climb.grade)}</span>
@@ -132,19 +145,7 @@ function ActiveSession({ preset }: { preset: Preset }) {
             </li>
           ))}
         </ol>
-        <div className={styles.latestRow}>
-          {latest ? (
-            <p key={latest.id} className={`${styles.latest} ${latest.id === freshId ? styles.fresh : ''}`}>
-              <span className={styles.latestGrade}>{formatGrade(latest.grade)}</span>
-              <time className={styles.time}>{formatTime(latest.loggedAt)}</time>
-            </p>
-          ) : (
-            <p className={styles.empty}>Tap a grade to log a climb</p>
-          )}
-          <button type="button" className={styles.undo} onClick={removeLast} disabled={!latest}>
-            Remove last
-          </button>
-        </div>
+        {!latest && <p className={styles.empty}>Tap a grade to log a climb</p>}
       </section>
 
       <div className={styles.grid} role="group" aria-label="Log a grade">
