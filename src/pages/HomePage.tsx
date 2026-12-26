@@ -1,12 +1,14 @@
 import { Link } from 'react-router'
 import { formatTime } from '../lib/format'
-import { CATEGORIES } from '../lib/presets'
+import { PRESETS } from '../lib/presets'
 import { getActiveSession } from '../lib/storage'
-import styles from './CategoriesPage.module.css'
+import styles from './HomePage.module.css'
 
-export default function CategoriesPage() {
+export default function HomePage() {
   const active = getActiveSession()
   const count = active?.climbs.length ?? 0
+  // Opening the active preset resumes it, so the resume card replaces its regular card.
+  const presets = PRESETS.filter((preset) => count === 0 || preset.id !== active?.presetId)
 
   return (
     <main className={styles.page}>
@@ -22,11 +24,11 @@ export default function CategoriesPage() {
       )}
 
       <ul className={styles.list}>
-        {CATEGORIES.map((category) => (
-          <li key={category.id}>
-            <Link className={styles.card} to={`/category/${category.id}`}>
-              <span className={styles.cardName}>{category.name}</span>
-              <span className={styles.muted}>{category.description}</span>
+        {presets.map((preset) => (
+          <li key={preset.id}>
+            <Link className={styles.card} to={`/session/${preset.id}`}>
+              <span className={styles.cardName}>{preset.name}</span>
+              <span className={styles.muted}>{preset.description}</span>
             </Link>
           </li>
         ))}

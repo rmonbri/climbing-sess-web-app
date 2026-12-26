@@ -27,10 +27,3 @@ export interface Preset {
   name: string
   description: string
 }
-
-export interface Category {
-  id: string
-  name: string
-  description: string
-  presets: Preset[]
-}
